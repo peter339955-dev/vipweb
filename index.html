@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>會員系統開發需求簡報 — 階梯挑戰制</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+TC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ HERO SECTION ============ -->
+<section class="hero-section" id="hero">
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+        <div class="hero-badge">MEMBERSHIP SYSTEM SPEC</div>
+        <h1 class="hero-title">
+            <span class="title-line">會員等級系統</span>
+            <span class="title-line accent">開發需求簡報</span>
+        </h1>
+        <p class="hero-subtitle">階梯挑戰制 — 五級會員 ✦ 自動升降 ✦ 保級機制</p>
+        <div class="hero-meta">
+            <span class="meta-item"><span class="meta-icon">📅</span> 2026 年 6 月</span>
+            <span class="meta-divider">|</span>
+            <span class="meta-item"><span class="meta-icon">🎯</span> 外包開發文件</span>
+            <span class="meta-divider">|</span>
+            <span class="meta-item"><span class="meta-icon">📄</span> v1.0</span>
+        </div>
+        <a href="#section1" class="hero-cta">開始閱讀 ↓</a>
+    </div>
+</section>
+
+<!-- ============ TABLE OF CONTENTS ============ -->
+<nav class="toc-section" id="toc">
+    <div class="container">
+        <h2 class="section-label">目錄總覽</h2>
+        <div class="toc-grid">
+            <a href="#section1" class="toc-card">
+                <div class="toc-number">一</div>
+                <div class="toc-title">會員等級與核心邏輯</div>
+                <div class="toc-desc">階梯挑戰制</div>
+            </a>
+            <a href="#section2" class="toc-card">
+                <div class="toc-number">二</div>
+                <div class="toc-title">期滿審查機制</div>
+                <div class="toc-desc">保級與只降一階</div>
+            </a>
+            <a href="#section3" class="toc-card">
+                <div class="toc-number">三</div>
+                <div class="toc-title">官網前端 UI 功能需求</div>
+                <div class="toc-desc">外包切頁規劃</div>
+            </a>
+            <a href="#section4" class="toc-card">
+                <div class="toc-number">四</div>
+                <div class="toc-title">後台核心技術需求</div>
+                <div class="toc-desc">開會重點</div>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- ============ 一、會員等級與核心邏輯【階梯挑戰制】 ============ -->
+<section class="content-section" id="section1">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-number">一</span>
+            <h2 class="section-title">會員等級與核心邏輯</h2>
+            <p class="section-desc">【階梯挑戰制】</p>
+        </div>
+
+        <!-- 會員分級 -->
+        <h3 class="sub-heading">會員分級</h3>
+        <p class="body-text">銅卡（初始）、銀卡、金卡、白金、鑽石，共 <strong>5 級</strong>。</p>
+
+        <div class="tier-showcase">
+            <div class="tier-card tier-bronze">
+                <div class="tier-icon">🥉</div>
+                <div class="tier-name">銅卡</div>
+                <div class="tier-english">BRONZE</div>
+                <div class="tier-tag">初始</div>
+            </div>
+            <div class="tier-arrow">
+                <div class="arrow-line"></div>
+            </div>
+            <div class="tier-card tier-silver">
+                <div class="tier-icon">🥈</div>
+                <div class="tier-name">銀卡</div>
+                <div class="tier-english">SILVER</div>
+            </div>
+            <div class="tier-arrow">
+                <div class="arrow-line"></div>
+            </div>
+            <div class="tier-card tier-gold">
+                <div class="tier-icon">🥇</div>
+                <div class="tier-name">金卡</div>
+                <div class="tier-english">GOLD</div>
+            </div>
+            <div class="tier-arrow">
+                <div class="arrow-line"></div>
+            </div>
+            <div class="tier-card tier-platinum">
+                <div class="tier-icon">💎</div>
+                <div class="tier-name">白金</div>
+                <div class="tier-english">PLATINUM</div>
+            </div>
+            <div class="tier-arrow">
+                <div class="arrow-line"></div>
+            </div>
+            <div class="tier-card tier-diamond">
+                <div class="tier-icon">👑</div>
+                <div class="tier-name">鑽石</div>
+                <div class="tier-english">DIAMOND</div>
+            </div>
+        </div>
+
+        <!-- 基本規則 -->
+        <div class="rule-list">
+            <div class="rule-item">
+                <div class="rule-label">初始狀態</div>
+                <div class="rule-value">註冊即為【銅卡會員】。</div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-label">銅卡效期</div>
+                <div class="rule-value"><strong>永久有效</strong>，無時間限制。</div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-label">銀卡（含）以上效期</div>
+                <div class="rule-value">具備 <strong>3 個月（90天）</strong>效期。</div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-label">升級重置規則</div>
+                <div class="rule-value">當天消費達標<strong>立刻升級</strong>，舊效期作廢，新卡等重新算 3 個月效期，且累積消費金額<strong>立刻重置（歸零）</strong>，開啟下一階的「再消費」挑戰。</div>
+            </div>
+        </div>
+
+        <!-- 晉升門檻 -->
+        <h3 class="sub-heading">晉升門檻 <span class="sub-note">（數字為 placeholder）</span></h3>
+        <div class="data-table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>目標卡等</th>
+                        <th>條件</th>
+                        <th>效期</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="tier-badge badge-bronze">銅卡</span></td>
+                        <td>註冊即享</td>
+                        <td>永久</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tier-badge badge-silver">銀卡</span></td>
+                        <td>銅卡累積消費滿 <strong>$20,000</strong> 元 → 升銀卡</td>
+                        <td>開啟 3 個月效期</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tier-badge badge-gold">金卡</span></td>
+                        <td>銀卡 3 個月內再消費 <strong>$10,000</strong> 元 → 升金卡</td>
+                        <td>重新算 3 個月</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tier-badge badge-platinum">白金</span></td>
+                        <td>金卡 3 個月內再消費 <strong>$50,000</strong> 元 → 升白金</td>
+                        <td>重新算 3 個月</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tier-badge badge-diamond">鑽石</span></td>
+                        <td>白金 3 個月內再消費 <strong>$100,000</strong> 元 → 升鑽石</td>
+                        <td>重新算 3 個月</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 二、期滿審查機制【保級與只降一階】 ============ -->
+<section class="content-section section-dark" id="section2">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-number">二</span>
+            <h2 class="section-title">期滿審查機制</h2>
+            <p class="section-desc">【保級與只降一階】</p>
+        </div>
+
+        <p class="body-text">當銀卡、金卡、白金、鑽石會員的 <strong>3 個月效期到期當天</strong>，系統檢視會員「這 3 個月內新產生的總消費」：</p>
+
+        <div class="retention-branch">
+            <div class="branch-result branch-success">
+                <div class="result-icon">✅</div>
+                <h4>保級成功</h4>
+                <p>達到該卡等設定的保級金額</p>
+                <ul>
+                    <li>卡等<strong>不變</strong></li>
+                    <li>效期<strong>再延 3 個月</strong></li>
+                    <li>金額<strong>歸零重算</strong></li>
+                </ul>
+            </div>
+            <div class="branch-result branch-fail">
+                <div class="result-icon">❌</div>
+                <h4>保級失敗（只降一階）</h4>
+                <p>未達保級金額（不論是差一點還是完全沒消費）</p>
+                <ul>
+                    <li>系統直接<strong>調降一階</strong></li>
+                    <li>金額<strong>歸零重算</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 降級對照 -->
+        <div class="data-table-wrapper">
+            <h3 class="table-title">降級對照</h3>
+            <table class="data-table downgrade-table">
+                <thead>
+                    <tr>
+                        <th>原卡等</th>
+                        <th></th>
+                        <th>降為</th>
+                        <th>降級後效期</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="tier-badge badge-diamond">鑽石</span></td>
+                        <td class="arrow-cell">➡️</td>
+                        <td><span class="tier-badge badge-platinum">白金</span></td>
+                        <td>給予新效期 3 個月</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tier-badge badge-platinum">白金</span></td>
+                        <td class="arrow-cell">➡️</td>
+                        <td><span class="tier-badge badge-gold">金卡</span></td>
+                        <td>給予新效期 3 個月</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tier-badge badge-gold">金卡</span></td>
+                        <td class="arrow-cell">➡️</td>
+                        <td><span class="tier-badge badge-silver">銀卡</span></td>
+                        <td>給予新效期 3 個月</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tier-badge badge-silver">銀卡</span></td>
+                        <td class="arrow-cell">➡️</td>
+                        <td><span class="tier-badge badge-bronze">銅卡</span></td>
+                        <td>恢復為永久有效</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 三、官網前端 UI 功能需求（外包切頁規劃） ============ -->
+<section class="content-section" id="section3">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-number">三</span>
+            <h2 class="section-title">官網前端 UI 功能需求</h2>
+            <p class="section-desc">（外包切頁規劃）</p>
+        </div>
+
+        <p class="body-text">請在官網大廳設計一個「<strong>會員專區</strong>」的主頁籤，點進去後區分為兩個子頁籤：</p>
+
+        <!-- Page Structure -->
+        <div class="page-structure">
+            <div class="structure-header">
+                <div class="structure-label">官網大廳</div>
+                <div class="structure-arrow">▸</div>
+                <div class="structure-label active">會員專區（主頁籤）</div>
+            </div>
+            <div class="structure-tabs">
+                <div class="structure-tab tab-active">
+                    <span class="tab-icon">👤</span>
+                    <span>頁籤 1：會員中心</span>
+                </div>
+                <div class="structure-tab">
+                    <span class="tab-icon">🎁</span>
+                    <span>頁籤 2：會員權益</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 頁籤 1 -->
+        <div class="ui-spec-block">
+            <div class="spec-header">
+                <h3>頁籤 1：【會員中心】（個人資料看板）</h3>
+            </div>
+            <p class="spec-desc">這頁是會員登入後的個人儀表板，版面分為<strong>左右兩大區塊</strong>，以下為視覺架構 Mockup：</p>
+
+            <!-- ====== VISUAL MOCKUP ====== -->
+            <div class="mockup-browser">
+                <div class="mockup-toolbar">
+                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                    <div class="mockup-url">www.yoursite.com/member/center</div>
+                </div>
+                <div class="mockup-tabs">
+                    <div class="mockup-tab active">👤 會員中心</div>
+                    <div class="mockup-tab">🎁 會員權益</div>
+                </div>
+                <div class="mockup-body">
+                    <div class="mockup-grid">
+                        <!-- 左側：卡等 + 會員資料 -->
+                        <div class="mockup-left">
+                            <div class="mockup-card-area">
+                                <div class="mockup-badge-display">
+                                    <div class="mockup-badge-icon">🥇</div>
+                                    <div class="mockup-tier-label">GOLD MEMBER</div>
+                                </div>
+                                <div class="mockup-member-info">
+                                    <div class="mockup-field"><span class="mf-label">會員姓名</span><span class="mf-value">王小明</span></div>
+                                    <div class="mockup-field"><span class="mf-label">會員編號</span><span class="mf-value">M-20260115</span></div>
+                                    <div class="mockup-field"><span class="mf-label">會員帳號</span><span class="mf-value">ming@email.com</span></div>
+                                    <div class="mockup-field"><span class="mf-label">加入日期</span><span class="mf-value">2026/01/15</span></div>
+                                </div>
+                            </div>
+                            <div class="mockup-expiry">
+                                <div class="mockup-expiry-label">會籍效期</div>
+                                <div class="mockup-expiry-row">
+                                    <div class="mockup-expiry-days"><span class="big-num">45</span>天</div>
+                                    <div class="mockup-expiry-date">到期日：2026/08/18</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 右側：進度條 -->
+                        <div class="mockup-right">
+                            <div class="mockup-progress-section">
+                                <div class="mockup-progress-title">升級進度</div>
+                                <div class="mockup-progress-badges">
+                                    <div class="mp-badge current">🥇<br>金卡</div>
+                                    <div class="mp-bar-wrap">
+                                        <div class="mp-bar-text">距離升級【白金】還需 $44,500</div>
+                                        <div class="mp-bar"><div class="mp-fill" style="width:11%"></div></div>
+                                        <div class="mp-bar-sub">$5,500 / $50,000</div>
+                                    </div>
+                                    <div class="mp-badge next">💎<br>白金</div>
+                                </div>
+                            </div>
+                            <div class="mockup-progress-section retention">
+                                <div class="mockup-progress-title">🛡️ 保級進度</div>
+                                <div class="mp-bar-wrap full">
+                                    <div class="mp-bar"><div class="mp-fill green" style="width:64%"></div></div>
+                                    <div class="mp-bar-text">再消費 <strong>$1,800</strong> 即可保級成功</div>
+                                    <div class="mp-bar-sub">$3,200 / $5,000</div>
+                                </div>
+                            </div>
+                            <!-- 進度條參考圖 -->
+                            <div class="ref-image-block" style="margin-top: 0.8rem;">
+                                <div class="ref-label">📎 進度條設計參考</div>
+                                <img src="ref-progress-bar.jpg" alt="進度條參考" class="ref-image">
+                                <p class="ref-caption">參考重點：左右顯示當前與下一等級徽章，中間進度條，下方同時顯示升級距離與保級提示。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 下方全寬：卡等資格表 -->
+                    <div class="mockup-bottom">
+                        <div class="mockup-bottom-title">📋 各卡等升級與保級規則明細</div>
+                        <div class="mockup-bottom-placeholder">
+                            <div class="mbp-row"><span class="tier-badge badge-bronze">銅卡</span><span>註冊即享 ‧ 永久有效</span></div>
+                            <div class="mbp-row"><span class="tier-badge badge-silver">銀卡</span><span>累積消費 $20,000 升級 ‧ 效期 90 天 ‧ 保級金額 $___</span></div>
+                            <div class="mbp-row"><span class="tier-badge badge-gold">金卡</span><span>再消費 $10,000 升級 ‧ 效期 90 天 ‧ 保級金額 $___</span></div>
+                            <div class="mbp-row"><span class="tier-badge badge-platinum">白金</span><span>再消費 $50,000 升級 ‧ 效期 90 天 ‧ 保級金額 $___</span></div>
+                            <div class="mbp-row"><span class="tier-badge badge-diamond">鑽石</span><span>再消費 $100,000 升級 ‧ 效期 90 天 ‧ 保級金額 $___</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 元件說明 -->
+            <h4 class="matrix-title" style="margin-top: 2rem;">各區塊功能說明</h4>
+            <div class="dashboard-layout" style="margin-top: 1rem;">
+                <div class="dashboard-left">
+                    <div class="dashboard-zone-label">◀ 左側區塊</div>
+                    <div class="spec-item"><div class="spec-item-number">A</div><div class="spec-item-content"><h4>當前卡等顯示 + 基本會員資料</h4><p>明確顯示目前等級（銅/銀/金/白金/鑽石）與<strong>卡面徽章</strong>，搭配顯示姓名、帳號、會員編號等。</p></div></div>
+                    <div class="spec-item"><div class="spec-item-number">B</div><div class="spec-item-content"><h4>會籍效期倒數</h4><p>顯示目前卡等的到期日。例如：「您的金卡會籍還剩 <strong>45 天</strong>」。銅卡顯示「<strong>永久有效</strong>」。</p></div></div>
+                </div>
+                <div class="dashboard-right">
+                    <div class="dashboard-zone-label">右側區塊 ▶</div>
+                    <div class="spec-item"><div class="spec-item-number">C</div><div class="spec-item-content"><h4>升級進度條（Progress Bar）</h4><p>呈現距離下一階還差多少。文案動態顯示：「距離升級【金卡】，您還需要再消費 $4,500 元」。</p></div></div>
+                    <div class="spec-item"><div class="spec-item-number">D</div><div class="spec-item-content"><h4>保級進度條 / 狀態</h4><p>顯示這 3 個月內已累積多少保級金額。</p></div></div>
+                </div>
+            </div>
+            <div class="spec-item" style="margin-top: 1rem;"><div class="spec-item-number">E</div><div class="spec-item-content"><h4>所有卡等條件資格表</h4><p>像長榮航空那樣，在下方條列出「各卡等的升級與保級規則明細」，讓用戶隨時查閱。</p></div></div>
+            <div class="ref-image-block" style="margin-top: 1rem;">
+                <div class="ref-label">📎 卡等資格表設計參考 — 長榮航空</div>
+                <img src="ref-eva-air.png" alt="長榮航空晉升資格表" class="ref-image">
+                <p class="ref-caption">參考重點：每個卡等搭配卡面圖示，右側條列該等級的晉升資格條件。</p>
+            </div>
+        </div>
+
+        <!-- 頁籤 2 -->
+        <div class="ui-spec-block">
+            <div class="spec-header">
+                <h3>頁籤 2：【會員權益】（展列式對比矩陣）</h3>
+            </div>
+            <p class="spec-desc">這頁是靜態/動態的福利介紹頁，不需要個人資料，採用<strong>表格展列式（Matrix View）</strong>呈現：</p>
+
+            <div class="spec-items">
+                <div class="spec-item">
+                    <div class="spec-item-number">排版</div>
+                    <div class="spec-item-content">
+                        <h4>排版方式</h4>
+                        <p>左邊第一欄為<strong>福利項目</strong>（例如：購物折扣、生日禮、專屬客服、優先發貨等），右邊欄位由左至右排開「<strong>銅卡、銀卡、金卡、白金、鑽石</strong>」。</p>
+                    </div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-item-number">視覺</div>
+                    <div class="spec-item-content">
+                        <h4>視覺效果</h4>
+                        <p>用 <strong>打勾（✓）</strong>或<strong>橫線（-）</strong>或<strong>具體數字</strong>（如 9 折、85 折）清晰對比出高等級會員的尊榮感，刺激用戶看著表格產生升級衝動。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 現有簡報參考連結 -->
+            <div class="ref-image-block" style="margin-top: 1.5rem;">
+                <div class="ref-label">📎 已有權益簡報頁面（可直接參考）</div>
+                <p class="ref-caption" style="margin-top: 0;">下方表格資料來源自先前製作的權益簡報，外包可直接參照此頁面的設計風格與內容：</p>
+                <a href="https://peter339955-dev.github.io/parahood.vip/" target="_blank" class="ref-link">🔗 https://peter339955-dev.github.io/parahood.vip/</a>
+            </div>
+
+            <!-- 實際權益對照表 -->
+            <h4 class="matrix-title">十一大會員權益對照表</h4>
+            <div class="matrix-table-wrapper">
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th class="benefit-col">會員權益</th>
+                            <th class="tier-col col-bronze">🥉 銅卡</th>
+                            <th class="tier-col col-silver">🥈 銀卡</th>
+                            <th class="tier-col col-gold">🥇 金卡</th>
+                            <th class="tier-col col-platinum">✨ 白金</th>
+                            <th class="tier-col col-diamond">💎 鑽石</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="benefit-name">💰 消費回饋金（單筆滿3,000）</td>
+                            <td>2.5%</td>
+                            <td>4.5%</td>
+                            <td>4.5%</td>
+                            <td>7.5%</td>
+                            <td class="diamond-highlight">10%</td>
+                        </tr>
+                        <tr>
+                            <td class="benefit-name">📬 信箱電子報與上架通知</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="diamond-highlight check">✓</td>
+                        </tr>
+                        <tr>
+                            <td class="benefit-name">🔥 熱門球員卡價追蹤／補貨與首發專屬通知</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td class="check">✓</td>
+                            <td class="diamond-highlight check">✓</td>
+                        </tr>
+                        <tr>
+                            <td class="benefit-name">⚡ 提前優先購買</td>
+                            <td>—</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="diamond-highlight check">✓</td>
+                        </tr>
+                        <tr>
+                            <td class="benefit-name">🛡️ SSP 卡盒附贈磁吸保護卡盒</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="diamond-highlight check">✓</td>
+                        </tr>
+                        <tr>
+                            <td class="benefit-name">🎂 生日專屬購物金</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="diamond-highlight check">✓</td>
+                        </tr>
+                        <tr>
+                            <td class="benefit-name">🎁 福袋專屬折扣</td>
+                            <td>—</td>
+                            <td>5%</td>
+                            <td>10%</td>
+                            <td>15%</td>
+                            <td class="diamond-highlight">20%</td>
+                        </tr>
+                        <tr>
+                            <td class="benefit-name">🤝 面交服務</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>2 次</td>
+                            <td>4 次</td>
+                            <td class="diamond-highlight">6 次</td>
+                        </tr>
+                        <tr>
+                            <td class="benefit-name">🔍 鑑定服務</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>1 次</td>
+                            <td class="diamond-highlight">2 次</td>
+                        </tr>
+                        <tr>
+                            <td class="benefit-name">🎖️ 升等禮遇禮盒</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="diamond-highlight check">✓</td>
+                        </tr>
+                        <tr>
+                            <td class="benefit-name">💎 1對1 VIP 專屬客服與下單服務</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td class="diamond-highlight check">✓</td>
+                        </tr>
+                        <tr>
+                            <td class="benefit-name">🏆 空門獎購物金回饋</td>
+                            <td>最高 $200</td>
+                            <td>最高 $300</td>
+                            <td>最高 $500</td>
+                            <td>最高 $800</td>
+                            <td class="diamond-highlight">最高 $1,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 各權益詳細說明 -->
+            <h4 class="matrix-title" style="margin-top: 2rem;">各項權益詳細說明</h4>
+            <div class="benefit-details">
+                <div class="benefit-detail-item">
+                    <div class="bd-header"><span class="bd-icon">💰</span><span class="bd-num">01</span><h4>消費回饋金</h4></div>
+                    <p>單筆消費滿 3,000 元，依會員等級享 <strong>2.5%～10% 回饋金</strong>。回饋金可於下次消費時折抵使用。</p>
+                    <div class="bd-tiers">銅 2.5% ‧ 銀 4.5% ‧ 金 4.5% ‧ 白金 7.5% ‧ 鑽石 10%</div>
+                </div>
+                <div class="benefit-detail-item">
+                    <div class="bd-header"><span class="bd-icon">📬</span><span class="bd-num">02</span><h4>信箱電子報與通知</h4></div>
+                    <p>全等級享電子報＆上架通知；<strong>白金以上</strong>加碼享熱門球員卡價追蹤、補貨與首發專屬通知。</p>
+                    <div class="bd-tiers">全會員（白金↑ 加碼升級）</div>
+                </div>
+                <div class="benefit-detail-item">
+                    <div class="bd-header"><span class="bd-icon">⚡</span><span class="bd-num">03</span><h4>提前優先購買</h4></div>
+                    <p>新品上架搶先一步，享<strong>優先選購權</strong>。</p>
+                    <div class="bd-tiers">銀卡以上</div>
+                </div>
+                <div class="benefit-detail-item">
+                    <div class="bd-header"><span class="bd-icon">🛡️</span><span class="bd-num">04</span><h4>SSP 磁吸保護卡盒</h4></div>
+                    <p>抽到 SSP 等級卡片即<strong>附贈磁吸保護卡盒</strong>，守護珍貴收藏。</p>
+                    <div class="bd-tiers">全會員</div>
+                </div>
+                <div class="benefit-detail-item">
+                    <div class="bd-header"><span class="bd-icon">🎂</span><span class="bd-num">05</span><h4>生日專屬購物金</h4></div>
+                    <p>生日當月透過信箱贈送<strong>專屬購物金</strong>，為您的生日加碼慶祝。</p>
+                    <div class="bd-tiers">全會員</div>
+                </div>
+                <div class="benefit-detail-item">
+                    <div class="bd-header"><span class="bd-icon">🎁</span><span class="bd-num">06</span><h4>福袋專屬折扣</h4></div>
+                    <p>購買福袋依等級享 <strong>5%～20% 折扣</strong>，等級越高折扣越大。</p>
+                    <div class="bd-tiers">銀 5% ‧ 金 10% ‧ 白金 15% ‧ 鑽石 20%</div>
+                </div>
+                <div class="benefit-detail-item">
+                    <div class="bd-header"><span class="bd-icon">🤝</span><span class="bd-num">07</span><h4>面交服務</h4></div>
+                    <p>親取愛卡，依等級享<strong>面交服務次數</strong>。</p>
+                    <div class="bd-tiers">金 2次 ‧ 白金 4次 ‧ 鑽石 6次</div>
+                </div>
+                <div class="benefit-detail-item">
+                    <div class="bd-header"><span class="bd-icon">🔍</span><span class="bd-num">08</span><h4>鑑定服務</h4></div>
+                    <p>專業鑑定，依等級享<strong>鑑定服務次數</strong>。</p>
+                    <div class="bd-tiers">白金 1次 ‧ 鑽石 2次</div>
+                </div>
+                <div class="benefit-detail-item">
+                    <div class="bd-header"><span class="bd-icon">🎖️</span><span class="bd-num">09</span><h4>升等禮遇禮盒</h4></div>
+                    <p>升級至金卡（含）以上即贈 <strong>VIP 專屬歡迎禮盒</strong>（Welcome Bonus），尊榮感滿分。</p>
+                    <div class="bd-tiers">金卡以上</div>
+                </div>
+                <div class="benefit-detail-item">
+                    <div class="bd-header"><span class="bd-icon">💎</span><span class="bd-num">10</span><h4>1 對 1 專屬服務</h4></div>
+                    <p>VIP 專屬客服＆<strong>下單服務</strong>，極致尊享體驗。</p>
+                    <div class="bd-tiers">鑽石限定</div>
+                </div>
+                <div class="benefit-detail-item">
+                    <div class="bd-header"><span class="bd-icon">🏆</span><span class="bd-num">11</span><h4>空門獎</h4></div>
+                    <p>未中獎也有回饋，依等級享<strong>購物金回饋</strong>。</p>
+                    <div class="bd-tiers">銅 最高$200 ‧ 銀 最高$300 ‧ 金 最高$500 ‧ 白金 最高$800 ‧ 鑽石 最高$1,000</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 四、後台核心技術需求（開會重點） ============ -->
+<section class="content-section section-dark" id="section4">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-number">四</span>
+            <h2 class="section-title">後台核心技術需求</h2>
+            <p class="section-desc">（開會重點）</p>
+        </div>
+
+        <div class="backend-requirements">
+            <!-- 溢出金額處理 -->
+            <div class="req-card req-critical">
+                <div class="req-priority">🔴 必須做</div>
+                <h3>溢出金額處理</h3>
+                <div class="req-body">
+                    <p>用戶在銅卡時直接下一筆 <strong>10 萬大單</strong>，系統必須扣除各階升級費後，將剩下的餘額「<strong>自動帶入</strong>」白金升鑽石的進度條。</p>
+
+                    <div class="overflow-steps">
+                        <div class="overflow-step">
+                            <div class="step-marker">①</div>
+                            <div class="step-content">
+                                <strong>銅→銀：</strong>扣除 $20,000
+                                <div class="step-remainder">餘額：$80,000</div>
+                            </div>
+                        </div>
+                        <div class="overflow-step">
+                            <div class="step-marker">②</div>
+                            <div class="step-content">
+                                <strong>銀→金：</strong>扣除 $10,000
+                                <div class="step-remainder">餘額：$70,000</div>
+                            </div>
+                        </div>
+                        <div class="overflow-step">
+                            <div class="step-marker">③</div>
+                            <div class="step-content">
+                                <strong>金→白金：</strong>扣除 $50,000
+                                <div class="step-remainder">餘額：$20,000</div>
+                            </div>
+                        </div>
+                        <div class="overflow-step">
+                            <div class="step-marker">④</div>
+                            <div class="step-content">
+                                <strong>白金→鑽石：</strong>需 $100,000，餘額不足
+                                <div class="step-remainder final">最終結果：白金會員，鑽石進度已帶入 $20,000 / $100,000</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 保級欄位獨立 -->
+            <div class="req-card req-critical">
+                <div class="req-priority">🔴 必須做</div>
+                <h3>保級欄位獨立</h3>
+                <div class="req-body">
+                    <p>後台各卡等的「<strong>升級金額</strong>」與「<strong>保級金額</strong>」必須是<strong>分開的獨立輸入框</strong>，方便後續營運自由調整。</p>
+                    <div class="mock-admin">
+                        <div class="admin-tier-row">
+                            <span class="admin-tier-label"><span class="tier-badge badge-silver">銀卡</span></span>
+                            <div class="admin-fields">
+                                <div class="admin-field">
+                                    <label>升級金額</label>
+                                    <div class="admin-input">$20,000</div>
+                                </div>
+                                <div class="admin-field">
+                                    <label>保級金額</label>
+                                    <div class="admin-input">$___</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="admin-tier-row">
+                            <span class="admin-tier-label"><span class="tier-badge badge-gold">金卡</span></span>
+                            <div class="admin-fields">
+                                <div class="admin-field">
+                                    <label>升級金額</label>
+                                    <div class="admin-input">$10,000</div>
+                                </div>
+                                <div class="admin-field">
+                                    <label>保級金額</label>
+                                    <div class="admin-input">$___</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="admin-tier-row">
+                            <span class="admin-tier-label"><span class="tier-badge badge-platinum">白金</span></span>
+                            <div class="admin-fields">
+                                <div class="admin-field">
+                                    <label>升級金額</label>
+                                    <div class="admin-input">$50,000</div>
+                                </div>
+                                <div class="admin-field">
+                                    <label>保級金額</label>
+                                    <div class="admin-input">$___</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="admin-tier-row">
+                            <span class="admin-tier-label"><span class="tier-badge badge-diamond">鑽石</span></span>
+                            <div class="admin-fields">
+                                <div class="admin-field">
+                                    <label>升級金額</label>
+                                    <div class="admin-input">$100,000</div>
+                                </div>
+                                <div class="admin-field">
+                                    <label>保級金額</label>
+                                    <div class="admin-input">$___</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-title">會員等級系統 — 開發需求簡報</div>
+            <div class="footer-meta">
+                <span>版本 v1.0</span>
+                <span>|</span>
+                <span>2026 年 6 月</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Back to Top -->
+<a href="#hero" class="back-to-top" id="backToTop">↑</a>
+
+<!-- Floating Nav -->
+<nav class="floating-nav" id="floatingNav">
+    <a href="#section1" class="nav-dot" title="一、會員等級"></a>
+    <a href="#section2" class="nav-dot" title="二、期滿審查"></a>
+    <a href="#section3" class="nav-dot" title="三、前端 UI"></a>
+    <a href="#section4" class="nav-dot" title="四、後台需求"></a>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
